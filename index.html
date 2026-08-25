@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 👇 这一行是手机适配的核心 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>懒惰又爱折腾 | 心情页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #121216;
+            color: #c9cdd4;
+            font-family: "苹方", "微软雅黑", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a22 0%, #121216 100%);
+        }
+
+        /* 👇 自适应卡片核心 */
+        .container {
+            text-align: center;
+            width: 90%;         /* 手机占90%宽度 */
+            max-width: 420px;    /* 电脑最大不超过420px */
+            padding: 35px 25px;
+            border: 1px solid #2a2a35;
+            border-radius: 24px;
+            background: rgba(20,20,28,0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 26px;
+            color: #e5e7eb;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .sub-title {
+            font-size: 14px;
+            color: #8b92a0;
+            margin-bottom: 20px;
+        }
+
+        /* 动画小人 */
+        .lazy-character {
+            margin: 15px 0 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .character {
+            width: 70px;
+            height: 70px;
+            background: #b4a8d8;
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            animation: float 4s ease-in-out infinite;
+        }
+        .character::before {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 16px;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 30px 0 0 #fff;
+        }
+        .character::after {
+            content: "";
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 6px;
+            background: #fff;
+            border-radius: 10px;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 标签自动换行 */
+        .tag-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        .tag {
+            padding: 7px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            border: 1px solid #383848;
+            background: rgba(40,40,55,0.4);
+            color: #a1a8b8;
+        }
+        .tag.lazy {
+            border-color: #423b58;
+            color: #b4a8d8;
+        }
+        .tag.toss {
+            border-color: #3b4f58;
+            color: #a8d4e2;
+        }
+
+        .text-loop {
+            font-size: 15px;
+            line-height: 1.8;
+            min-height: 55px;
+            color: #b8c0cc;
+        }
+
+        .dot-group {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #63697a;
+            animation: lazyMove 3s ease-in-out infinite;
+        }
+        .dot:nth-child(2) {animation-delay: 0.4s;}
+        .dot:nth-child(3) {animation-delay: 0.8s;}
+        @keyframes lazyMove {
+            0%,100% {transform: translateY(0);opacity: 0.5;}
+            50% {transform: translateY(-6px);opacity: 1;}
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #555a68;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>当下状态</h1>
+        <p class="sub-title">一半慵懒躺平，一半执念折腾</p>
+
+        <div class="lazy-character">
+            <div class="character"></div>
+        </div>
+
+        <div class="tag-box">
+            <span class="tag lazy">间歇性懒惰</span>
+            <span class="tag toss">持续性折腾</span>
+            <span class="tag">想摆烂</span>
+            <span class="tag">闲不住</span>
+        </div>
+
+        <div class="text-loop" id="moodText"></div>
+
+        <div class="dot-group">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <div class="footer">懒得行动 · 却又热爱胡思乱想</div>
+
+    <script>
+        const moodList = [
+            "不想做事，又闲不下来",
+            "身体想躺平，大脑爱折腾",
+            "摆烂是常态，折腾是本能",
+            "懒得社交，偏爱独自琢磨",
+            "间歇性佛系，持续性改造",
+            "万事想偷懒，事事想优化",
+            "表面慵懒松弛，内心总想折腾点新东西"
+        ];
+
+        let index = 0;
+        const moodDom = document.getElementById("moodText");
+
+        function changeMood() {
+            moodDom.innerText = moodList[index];
+            index = (index + 1) % moodList.length;
+        }
+
+        changeMood();
+        setInterval(changeMood, 4000);
+    </script>
+</body>
+</html>
